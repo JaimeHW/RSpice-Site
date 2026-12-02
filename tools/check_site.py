@@ -21,8 +21,7 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ROOT = REPOSITORY_ROOT / "public"
 SITE_ORIGIN = "https://rspice.app"
 CLIENT_RUNTIME_ROUTES = {"ide"}
-EMBEDDED_APP_ROUTES = {"workbench"}
-RESERVED_ROUTES = CLIENT_RUNTIME_ROUTES | EMBEDDED_APP_ROUTES
+RESERVED_ROUTES = CLIENT_RUNTIME_ROUTES
 # The manifest the desktop application's Check for updates reads. Its shape is
 # a contract with the application: the keys below, each a string.
 RELEASE_MANIFEST = "releases/latest.json"
@@ -321,7 +320,6 @@ class SiteValidator:
             self.parse_page(path)
         for page in self.pages.values():
             self.validate_page(page)
-        self.validate_workbench_embed()
         for page in self.pages.values():
             for reference in page.parser.references:
                 self.validate_reference(reference)
@@ -885,78 +883,6 @@ class SiteValidator:
                         line,
                     )
 
-    def validate_workbench_embed(self) -> None:
-        """Keep the landing specimen coupled to the GUI, not the preview lab."""
-        homepage = self.pages.get((self.root / "index.html").resolve())
-        wrapper = self.pages.get((self.root / "workbench-frame.html").resolve())
-        if not homepage:
-            return
-        if not wrapper:
-            self.error(
-                homepage.path,
-                "homepage Workbench embed requires workbench-frame.html",
-            )
-            return
-
-        homepage_frames = [
-            node for node in homepage.parser.elements if node.tag == "iframe"
-        ]
-        wrapper_frames = [
-            node for node in wrapper.parser.elements if node.tag == "iframe"
-        ]
-
-        for page, frames in (
-            (homepage, homepage_frames),
-            (wrapper, wrapper_frames),
-        ):
-            for node in frames:
-                source = (node.attrs.get("src") or "").lower()
-                if "responsive-preview.html" in source:
-                    self.error(
-                        page.path,
-                        "landing Workbench must render the GUI directly, not responsive-preview.html",
-                        node.line,
-                    )
-
-        landing_surface = [
-            node
-            for node in homepage_frames
-            if posixpath.normpath(urlsplit(node.attrs.get("src") or "").path)
-            == "workbench-frame.html"
-        ]
-        if len(landing_surface) != 1:
-            self.error(
-                homepage.path,
-                "homepage must contain exactly one Workbench iframe using workbench-frame.html",
-            )
-        else:
-            surface = landing_surface[0]
-            sandbox = set((surface.attrs.get("sandbox") or "").lower().split())
-            if sandbox != {"allow-scripts", "allow-same-origin"}:
-                self.error(
-                    homepage.path,
-                    "Workbench iframe sandbox must contain only allow-scripts and allow-same-origin",
-                    surface.line,
-                )
-            if (surface.attrs.get("tabindex") or "").strip() != "-1":
-                self.error(
-                    homepage.path,
-                    "Workbench iframe must be removed from keyboard navigation",
-                    surface.line,
-                )
-
-        gui_frames = [
-            node
-            for node in wrapper_frames
-            if posixpath.normpath(urlsplit(node.attrs.get("src") or "").path)
-            == "workbench/index.html"
-        ]
-        if len(gui_frames) != 1:
-            self.error(
-                wrapper.path,
-                "workbench-frame.html must contain exactly one iframe using workbench/index.html",
-            )
-
     def validate_reserved_routes(self) -> None:
         if self.root != DEFAULT_ROOT.resolve():
             return
@@ -1037,7 +963,14 @@ class SiteValidator:
                 if fragment:
                     self.error(path, f"release manifest {key} must not carry a fragment")
                 continue
-            if version is not None and fragment != f"v{version}":
+            if self.public_url(page.path) == "/":
+                # No release notes page exists; the notice at the root stands in.
+                if fragment:
+                    self.error(
+                        path,
+                        f"release manifest {key} must not carry a fragment at the site root",
+                    )
+            elif version is not None and fragment != f"v{version}":
                 self.error(
                     path,
                     f"release manifest notes_url must point at '#v{version}', not {fragment!r}",
@@ -1066,10 +999,11 @@ class SiteValidator:
             )
             return None
         route = unquote(parsed.path).strip("/")
-        if not route or route.endswith(".html"):
+        if route.endswith(".html"):
             self.error(path, f"release manifest {key} must name a clean page route: {url!r}")
             return None
-        page = self.pages.get((self.root / f"{route}.html").resolve())
+        document = "index.html" if not route else f"{route}.html"
+        page = self.pages.get((self.root / document).resolve())
         if page is None:
             self.error(path, f"release manifest {key} names no page in the site: {url!r}")
             return None

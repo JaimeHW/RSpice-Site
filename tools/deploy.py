@@ -151,7 +151,6 @@ def write_and_validate_manifest(
         ".nojekyll",
         "CNAME",
         "build.json",
-        "workbench/index.html",
         "ide/index.html",
     }
     actual = {
@@ -210,16 +209,7 @@ def build_release(
     build_environment = os.environ.copy()
     build_environment["CARGO_TARGET_DIR"] = str(shared_target.resolve())
     run(
-        [
-            sys.executable,
-            str(site / "tools" / "build_site.py"),
-            "--out",
-            "dist",
-            "--rspice-source",
-            str(rspice),
-            "--workbench-source",
-            str(site / "public" / "workbench"),
-        ],
+        [sys.executable, str(site / "tools" / "build_site.py"), "--out", "dist"],
         cwd=site,
     )
     run(

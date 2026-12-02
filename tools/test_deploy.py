@@ -19,7 +19,7 @@ class DeploymentTests(unittest.TestCase):
     def make_release(self, root):
         assembly_fixtures.BuildSiteGateTests.make_ide_build_outputs(root / "ide")
         identity = build_simulator.package_ide_executable_assets(root / "ide")
-        for name in ("index.html", "404.html", "_headers", "workbench/index.html"):
+        for name in ("index.html", "404.html", "_headers"):
             path = root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("fixture", encoding="utf-8")

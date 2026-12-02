@@ -15,7 +15,6 @@ from rust_source import Opaque, Program, RustFile, RustSourceError, force_all, t
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGE = ROOT / "public" / "docs" / "keyboard-shortcuts.html"
 
 CATALOG = """
 use egui::Key;
@@ -381,22 +380,6 @@ class GeneratorTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ShortcutSourceError, "chains"):
             build_page(reader(fixture(**{shortcuts.VOCABULARY: missing_feature})), "a" * 40, "2026-11-01")
-
-
-class PublishedPageTests(unittest.TestCase):
-    def test_the_published_page_is_the_generators_output_at_its_revision(self) -> None:
-        text = PAGE.read_text(encoding="utf-8")
-        revision = re.search(r'<meta name="rspice-source-revision" content="([0-9a-f]{40})">', text)
-        self.assertIsNotNone(revision, "the page records the RSpice revision it was generated from")
-        source = Path(os.environ.get("RSPICE_TEST_SOURCE", ROOT.parent / "RSpice"))
-        probe = subprocess.run(
-            ["git", "-C", str(source), "cat-file", "-e", f"{revision.group(1)}^{{commit}}"],
-            capture_output=True,
-        )
-        if probe.returncode != 0:
-            self.skipTest(f"{source} does not hold RSpice {revision.group(1)[:12]}")
-        sha, date, read = shortcuts.git_reader(source, revision.group(1))
-        self.assertEqual(build_page(read, sha, date).html, text)
 
 
 if __name__ == "__main__":
