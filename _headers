@@ -6,14 +6,6 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 
-/assets/*
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-
-/workbench/*
-  Cache-Control: public, max-age=300, must-revalidate
-
-/reference/*
-  Cache-Control: public, max-age=300, must-revalidate
-
 /releases/*
   Cache-Control: no-cache
+
