@@ -48,17 +48,23 @@ UI_PROFILE = "web-release"
 UI_MODULES = (
     ("rspice-ui", ("generated-veriloga-catalog",)),
     ("rspice-ui-worker", ("generated-veriloga-catalog",)),
+    # The import worker reads picked result files and carries no model catalog.
+    ("rspice-ui-import-worker", ()),
 )
 # Cargo package and binary behind each module, as RSpice's browser CI job builds them.
 UI_MODULE_SOURCES = {
     "rspice-ui": ("rspice-app", "rspice-app"),
     "rspice-ui-worker": ("rspice-worker", "rspice-worker"),
+    "rspice-ui-import-worker": ("rspice-worker", "rspice-import-worker"),
 }
 WEB_ROOT = Path("crates", "rspice-app", "web")
+# Client-owned loader shells, copied beside the page and packaged with it.
+IDE_RUNTIME_SHELL_FILES = ("simulation-worker.js", "wasm-loader.js", "import-worker.js")
 IDE_EXECUTABLE_FILES = (
-    "simulation-worker.js", "wasm-loader.js", "automation-worker.js",
+    *IDE_RUNTIME_SHELL_FILES,
     "rspice-ui.js", "rspice-ui_bg.wasm.gz",
     "rspice-ui-worker.js", "rspice-ui-worker_bg.wasm.gz",
+    "rspice-ui-import-worker.js", "rspice-ui-import-worker_bg.wasm.gz",
 )
 
 
@@ -90,12 +96,13 @@ def build_ui_images(root):
         package, binary = UI_MODULE_SOURCES[name]
         run_cargo_build(
             ["cargo", "build", "--locked", "-p", package, "--bin", binary,
-             "--features", ",".join(features), "--target", "wasm32-unknown-unknown",
+             *(("--features", ",".join(features)) if features else ()),
+             "--target", "wasm32-unknown-unknown",
              "--profile", UI_PROFILE], root)
 
 
 def qualify_client_sources(root):
-    for name in ("test_ide_worker.py", "test_automation_runtime_assets.py"):
+    for name in ("test_ide_worker.py",):
         run([sys.executable, "-B", str(root / "tools/ci" / name)], cwd=root)
 
 
@@ -204,14 +211,26 @@ def gate_ide_worker(out):
         'type: "result"',
         'type: "error"',
     ))
+    importer = asset_root / "import-worker.js"
+    if not importer.is_file():
+        fail(str(importer) + " is missing")
+    require_tokens(importer, importer.read_text(encoding="utf-8"), (
+        'import(executableAsset("rspice-ui-import-worker.js").href)',
+        '"rspice-ui-import-worker_bg.wasm.gz"',
+        'import(executableAsset("wasm-loader.js").href)',
+        "importRspiceResultFile",
+        'type: "store"',
+        'type: "imported"',
+        'type: "failed"',
+    ))
     for required in IDE_EXECUTABLE_FILES:
         if not (asset_root / required).is_file():
             fail(str(asset_root / required) + " is missing")
-    expected_entries = {*IDE_EXECUTABLE_FILES, "python"}
+    expected_entries = set(IDE_EXECUTABLE_FILES)
     actual_entries = {entry.name for entry in asset_root.iterdir()}
     if actual_entries != expected_entries:
         fail("IDE executable asset directory contains unexpected outputs")
-    mutable_aliases = [out / "ide" / name for name in (*IDE_EXECUTABLE_FILES, "pkg", "python")]
+    mutable_aliases = [out / "ide" / name for name in (*IDE_EXECUTABLE_FILES, "pkg")]
     if any(alias.exists() or alias.is_symlink() for alias in mutable_aliases):
         fail("IDE release contains a mutable executable asset alias")
     if executable_asset_identity(asset_root) != asset_identity:
@@ -369,19 +388,9 @@ def require_clean_client_checkout(root):
 def executable_asset_identity(asset_root):
     """Digest the exact executable browser bundle with stable framing."""
     digest = hashlib.sha256()
-    digest.update(b"RSpice IDE executable assets v2\0")
-    python = asset_root / "python"
-    if not python.is_dir() or python.is_symlink():
-        fail("browser Python runtime is missing or unsafe")
-    runtime_files = []
-    for path in python.rglob("*"):
-        if path.is_symlink():
-            fail("browser Python runtime contains a symlink: %s" % path)
-        if path.is_file():
-            runtime_files.append(path.relative_to(asset_root).as_posix())
-    if not runtime_files:
-        fail("browser Python runtime is empty")
-    for name in (*IDE_EXECUTABLE_FILES, *sorted(runtime_files)):
+    # v3 digests the cohort after the browser Python runtime was dropped.
+    digest.update(b"RSpice IDE executable assets v3\0")
+    for name in IDE_EXECUTABLE_FILES:
         path = asset_root / name
         if not path.is_file() or path.is_symlink():
             fail("browser executable asset is missing or unsafe: %s" % path)
@@ -425,14 +434,12 @@ def package_ide_executable_assets(ide):
                     for suffix in (".js", "_bg.wasm")}
     if not pkg.is_dir() or {entry.name for entry in pkg.iterdir()} != expected_pkg:
         fail("wasm-bindgen must emit exactly the UI and worker package files")
-    sources = {name: ide / name for name in ("simulation-worker.js", "wasm-loader.js", "automation-worker.js")}
+    sources = {name: ide / name for name in IDE_RUNTIME_SHELL_FILES}
     sources.update({name: pkg / name for name in expected_pkg})
     for source in sources.values():
         if not source.is_file() or source.is_symlink():
             fail("browser executable build output is missing or unsafe: %s" % source)
 
-    if not (ide / "python").is_dir() or (ide / "python").is_symlink():
-        fail("browser Python runtime is missing or unsafe")
     staging.mkdir()
     for name, source in sources.items():
         destination = staging / (name + ".gz" if name.endswith(".wasm") else name)
@@ -444,7 +451,6 @@ def package_ide_executable_assets(ide):
         else:
             shutil.move(str(source), str(destination))
     pkg.rmdir()
-    shutil.move(str(ide / "python"), str(staging / "python"))
     asset_identity = executable_asset_identity(staging)
     destination = ide / "assets" / asset_identity
     destination.parent.mkdir()
@@ -464,9 +470,8 @@ def assemble_site_sources(site_root, rspice_root, site_source, out):
     copy_runtime_shell(
         rspice_root / WEB_ROOT,
         out / "ide",
-        ("index.html", "simulation-worker.js", "wasm-loader.js", "automation-worker.js"),
+        ("index.html", *IDE_RUNTIME_SHELL_FILES),
     )
-    shutil.copytree(rspice_root / WEB_ROOT / "python", out / "ide/python")
 
 
 def main():

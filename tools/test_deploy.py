@@ -49,9 +49,9 @@ class DeploymentTests(unittest.TestCase):
             self.assertGreater(size, 0)
             self.assertIn("browser-qualification.json", [entry["path"] for entry in manifest["artifact"]["files"]])
 
-    def test_manifest_rejects_missing_or_changed_worker_and_python_files(self):
-        for relative in ("rspice-ui-worker.js", "rspice-ui-worker_bg.wasm.gz", "automation-worker.js",
-                         "python/rspice_browser_bootstrap.py"):
+    def test_manifest_rejects_a_missing_or_changed_worker_file(self):
+        for relative in ("rspice-ui-worker.js", "rspice-ui-worker_bg.wasm.gz", "import-worker.js",
+                         "rspice-ui-import-worker_bg.wasm.gz"):
             with self.subTest(relative=relative), tempfile.TemporaryDirectory() as temporary:
                 root = Path(temporary)
                 identity = self.make_release(root)

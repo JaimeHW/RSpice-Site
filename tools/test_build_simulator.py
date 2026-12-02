@@ -51,17 +51,16 @@ class BuildSiteGateTests(unittest.TestCase):
         pkg = ide / "pkg"
         pkg.mkdir(parents=True)
         shutil.copy2(RSPICE_ROOT / build_site.WEB_ROOT / "index.html", ide / "index.html")
-        for name in ("simulation-worker.js", "wasm-loader.js", "automation-worker.js"):
+        for name in build_site.IDE_RUNTIME_SHELL_FILES:
             shutil.copy2(RSPICE_ROOT / build_site.WEB_ROOT / name, ide / name)
-        for name, _ in build_site.UI_MODULES:
+        for index, (name, _) in enumerate(build_site.UI_MODULES):
             (pkg / (name + ".js")).write_text(
                 "export { initSync, __wbg_init as default };\n", encoding="utf-8")
             payload = b"\x00asm\x01\x00\x00\x00"
-            if name == "rspice-ui-worker":
-                payload += b"\x00\x02\x01w"  # distinct valid custom section
+            if index:
+                # A distinct valid custom section per module, so no two agree.
+                payload += b"\x00\x02\x01" + bytes((ord("w") + index,))
             (pkg / (name + "_bg.wasm")).write_bytes(payload)
-        (ide / "python").mkdir()
-        (ide / "python/rspice_browser_bootstrap.py").write_text("# runtime fixture\n", encoding="utf-8")
 
     def test_site_source_boundary_rejects_client_runtime_routes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -163,9 +162,7 @@ class BuildSiteGateTests(unittest.TestCase):
             (ui / "index.html").write_text("ide", encoding="utf-8")
             (ui / "simulation-worker.js").write_text("ide worker", encoding="utf-8")
             (ui / "wasm-loader.js").write_text("module loader", encoding="utf-8")
-            (ui / "automation-worker.js").write_text("Python worker", encoding="utf-8")
-            (ui / "python").mkdir()
-            (ui / "python/runtime.wasm").write_bytes(b"python fixture")
+            (ui / "import-worker.js").write_text("import worker", encoding="utf-8")
             (ui / "README.md").write_text("do not deploy", encoding="utf-8")
 
             build_site.assemble_site_sources(root, root, site, out)
@@ -173,7 +170,8 @@ class BuildSiteGateTests(unittest.TestCase):
             self.assertEqual((out / "index.html").read_text(encoding="utf-8"), "marketing")
             self.assertEqual((out / "ide" / "index.html").read_text(encoding="utf-8"), "ide")
             self.assertFalse((out / "ide" / "README.md").exists())
-            self.assertEqual((out / "ide/python/runtime.wasm").read_bytes(), b"python fixture")
+            self.assertEqual(
+                (out / "ide" / "import-worker.js").read_text(encoding="utf-8"), "import worker")
 
 
     def test_windows_cargo_build_retries_once(self) -> None:
@@ -222,15 +220,13 @@ class BuildSiteGateTests(unittest.TestCase):
             asset_root = Path(tmp)
             for name in build_site.IDE_EXECUTABLE_FILES:
                 (asset_root / name).write_bytes(b"fixture")
-            (asset_root / "python").mkdir()
-            (asset_root / "python/runtime").write_bytes(b"python fixture")
             wasm = asset_root / "rspice-ui_bg.wasm.gz"
             wasm.write_bytes(b"compressed fixture")
 
             first = build_site.executable_asset_identity(asset_root)
             self.assertEqual(first, build_site.executable_asset_identity(asset_root))
             self.assertRegex(first, r"^[0-9a-f]{64}$")
-            for name in (*build_site.IDE_EXECUTABLE_FILES, "python/runtime"):
+            for name in build_site.IDE_EXECUTABLE_FILES:
                 payload = (asset_root / name).read_bytes()
                 (asset_root / name).write_bytes(payload + b"\x01")
                 self.assertNotEqual(first, build_site.executable_asset_identity(asset_root), name)
@@ -241,8 +237,8 @@ class BuildSiteGateTests(unittest.TestCase):
             out = Path(tmp)
             ide = out / "ide"
             self.make_ide_build_outputs(ide)
-            scripts = {name: (ide / name).read_bytes() for name in
-                       ("simulation-worker.js", "wasm-loader.js", "automation-worker.js")}
+            scripts = {name: (ide / name).read_bytes()
+                       for name in build_site.IDE_RUNTIME_SHELL_FILES}
             modules = {name: (ide / "pkg" / (name + "_bg.wasm")).read_bytes()
                        for name, _ in build_site.UI_MODULES}
 
@@ -252,7 +248,6 @@ class BuildSiteGateTests(unittest.TestCase):
             self.assertTrue((ide / "assets" / identity).is_dir())
             self.assertFalse((ide / "simulation-worker.js").exists())
             self.assertFalse((ide / "pkg").exists())
-            self.assertFalse((ide / "python").exists())
             assets = ide / "assets" / identity
             for name, payload in scripts.items():
                 self.assertEqual((assets / name).read_bytes(), payload, "client source was rewritten")
@@ -304,14 +299,14 @@ class BuildSiteGateTests(unittest.TestCase):
             worker.write_text(worker.read_text(encoding="utf-8") + "\n// tampered\n")
             assert_gate_fails(self, build_site.gate_ide_worker, out)
 
-        for alias in (*build_site.IDE_EXECUTABLE_FILES, "pkg", "python"):
+        for alias in (*build_site.IDE_EXECUTABLE_FILES, "pkg"):
             with self.subTest(alias=alias), tempfile.TemporaryDirectory() as tmp:
                 out = Path(tmp)
                 ide = out / "ide"
                 self.make_ide_build_outputs(ide)
                 build_site.package_ide_executable_assets(ide)
                 mutable = ide / alias
-                if alias in ("pkg", "python"):
+                if alias == "pkg":
                     mutable.mkdir()
                 else:
                     mutable.write_bytes(b"mutable alias")
@@ -365,9 +360,9 @@ class BuildSiteGateTests(unittest.TestCase):
     def test_client_source_qualification_propagates_failure(self) -> None:
         with mock.patch.object(build_site, "run") as run:
             build_site.qualify_client_sources(ROOT)
-            self.assertEqual(len(run.call_args_list), 2)
+            self.assertEqual(len(run.call_args_list), 1)
             self.assertEqual([Path(call.args[0][-1]).name for call in run.call_args_list],
-                             ["test_ide_worker.py", "test_automation_runtime_assets.py"])
+                             ["test_ide_worker.py"])
         with mock.patch.object(build_site, "run", side_effect=subprocess.CalledProcessError(1, ["python"])):
             with self.assertRaises(subprocess.CalledProcessError):
                 build_site.qualify_client_sources(ROOT)
@@ -376,14 +371,20 @@ class BuildSiteGateTests(unittest.TestCase):
         with mock.patch.object(build_site, "run_cargo_build") as build:
             build_site.build_ui_images(ROOT)
         commands = [call.args[0] for call in build.call_args_list]
-        self.assertEqual([cmd[cmd.index("-p") + 1] for cmd in commands], ["rspice-app", "rspice-worker"])
-        self.assertEqual([cmd[cmd.index("--bin") + 1] for cmd in commands], ["rspice-app", "rspice-worker"])
-        for command in commands:
+        self.assertEqual([cmd[cmd.index("-p") + 1] for cmd in commands],
+                         ["rspice-app", "rspice-worker", "rspice-worker"])
+        self.assertEqual([cmd[cmd.index("--bin") + 1] for cmd in commands],
+                         ["rspice-app", "rspice-worker", "rspice-import-worker"])
+        for (name, features), command in zip(build_site.UI_MODULES, commands):
             self.assertIn("--locked", command)
             self.assertNotIn("--bins", command)
             self.assertEqual(command[command.index("--profile") + 1], "web-release")
-            self.assertEqual(command[command.index("--features") + 1], "generated-veriloga-catalog")
             self.assertEqual(command[command.index("--target") + 1], "wasm32-unknown-unknown")
+            if features:
+                self.assertEqual(command[command.index("--features") + 1], ",".join(features))
+            else:
+                # The import worker takes the package default, as RSpice's CI builds it.
+                self.assertNotIn("--features", command, name)
 
 
 if __name__ == "__main__":
