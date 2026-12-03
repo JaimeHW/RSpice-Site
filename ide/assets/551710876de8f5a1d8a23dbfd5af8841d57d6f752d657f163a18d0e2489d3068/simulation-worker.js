@@ -19,14 +19,15 @@ let runWorkerRequest = null;
 let runVerilogACompileRequest = null;
 let runHardcopyRequest = null;
 let runModelImportRequest = null;
-let runModelQualificationRequest = null;
-let runPdkImportRequest = null;
+let runResultsStoreRequest = null;
+// A results store holds one request at a time: each waits for the one before it.
+let resultsStoreQueue = Promise.resolve();
 let primaryWasmExports = null;
 let workerModule = null;
 const wasmJitModelCache = new Map();
 const WASM_JIT_CACHE_MAX_MODELS = 64;
 const WASM_JIT_CACHE_MAX_BYTES = 64 * 1024 * 1024;
-const WASM_JIT_MODEL_MAX_BYTES = 32 * 1024 * 1024;
+const WASM_JIT_MODEL_MAX_BYTES = 1024 * 1024 * 1024;
 const WASM_JIT_IDENTITY = /^[0-9a-f]{64}$/;
 // Raw WebAssembly exports of the primary module, bound straight into every
 // generated module. Passing the wasm-bindgen JavaScript wrappers instead would
@@ -52,8 +53,8 @@ let wasmJitCapability = {
   available: false,
   reason: "WASM JIT architecture qualification has not run.",
 };
-const WORKER_PROTOCOL_VERSION = 38;
-const WORKER_REQUEST_PROTOCOL_VERSION = 47;
+const WORKER_PROTOCOL_VERSION = 40;
+const WORKER_REQUEST_PROTOCOL_VERSION = 51;
 const HARDCOPY_PROTOCOL_VERSION = 1;
 
 function asErrorMessage(error) {
@@ -86,15 +87,18 @@ function hardcopyResponseTransferList(response) {
   return protocolResponseTransferList(response, HARDCOPY_PROTOCOL_VERSION);
 }
 
-function modelImportResponseTransferList(response) {
-  const view = response?.libraryBytes;
-  return ArrayBuffer.isView(view) && view.buffer instanceof ArrayBuffer
-    ? [view.buffer]
-    : [];
+function resultsStoreTransferList(answer) {
+  const transfer = new Set();
+  for (const view of Array.isArray(answer?.buffers) ? answer.buffers : []) {
+    if (ArrayBuffer.isView(view) && view.buffer instanceof ArrayBuffer) {
+      transfer.add(view.buffer);
+    }
+  }
+  return Array.from(transfer);
 }
 
-function pdkImportResponseTransferList(response) {
-  const view = response?.payloadBytes;
+function modelImportResponseTransferList(response) {
+  const view = response?.libraryBytes;
   return ArrayBuffer.isView(view) && view.buffer instanceof ArrayBuffer
     ? [view.buffer]
     : [];
@@ -438,18 +442,14 @@ async function initializeWorkerModule() {
   if (typeof module.runRspiceUiModelImportRequest !== "function") {
     throw new Error("RSpice worker package is missing its model-import executor.");
   }
-  if (typeof module.runRspiceUiModelQualificationRequest !== "function") {
-    throw new Error("RSpice worker package is missing its model-qualification executor.");
-  }
-  if (typeof module.runRspiceUiPdkImportRequest !== "function") {
-    throw new Error("RSpice worker package is missing its PDK-import executor.");
+  if (typeof module.runRspiceUiResultsStoreRequest !== "function") {
+    throw new Error("RSpice worker package is missing its results-store executor.");
   }
   runWorkerRequest = module.runRspiceUiWorkerRequest;
   runVerilogACompileRequest = module.runRspiceUiVerilogACompileRequest;
   runHardcopyRequest = module.runRspiceUiHardcopyRequest;
   runModelImportRequest = module.runRspiceUiModelImportRequest;
-  runModelQualificationRequest = module.runRspiceUiModelQualificationRequest;
-  runPdkImportRequest = module.runRspiceUiPdkImportRequest;
+  runResultsStoreRequest = module.runRspiceUiResultsStoreRequest;
   module.installRspiceUiWasmJitDispatcher(dispatchWasmJitEntry);
   wasmJitCapability = await qualifyWasmJitArchitecture(module, wasmExports);
 }
@@ -462,8 +462,7 @@ async function ensureReady() {
       runVerilogACompileRequest = null;
       runHardcopyRequest = null;
       runModelImportRequest = null;
-      runModelQualificationRequest = null;
-      runPdkImportRequest = null;
+      runResultsStoreRequest = null;
       primaryWasmExports = null;
       workerModule = null;
       wasmJitModelCache.clear();
@@ -480,23 +479,31 @@ async function ensureReady() {
 
 self.addEventListener("message", (event) => {
   const message = event.data || {};
-  if (message.type === "run-pdk-import") {
-    void (async () => {
+  if (message.type === "results-store") {
+    resultsStoreQueue = resultsStoreQueue.then(async () => {
       try {
         await ensureReady();
-        const response = runPdkImportRequest(message.request);
+        if (typeof message.request !== "string" || !Array.isArray(message.buffers)) {
+          throw new Error("Malformed RSpice results-store request transport.");
+        }
+        const answer = await runResultsStoreRequest(message.request, message.buffers);
         postMessage(
-          { type: "pdk-import-result", id: message.id, response },
-          pdkImportResponseTransferList(response),
+          {
+            type: "results-store-result",
+            id: message.id,
+            response: answer.response,
+            buffers: answer.buffers,
+          },
+          resultsStoreTransferList(answer),
         );
       } catch (error) {
         postMessage({
-          type: "pdk-import-error",
+          type: "results-store-error",
           id: message.id ?? 0,
           error: asErrorMessage(error),
         });
       }
-    })();
+    });
     return;
   }
   if (message.type === "run-model-import") {
@@ -511,25 +518,6 @@ self.addEventListener("message", (event) => {
       } catch (error) {
         postMessage({
           type: "model-import-error",
-          id: message.id ?? 0,
-          error: asErrorMessage(error),
-        });
-      }
-    })();
-    return;
-  }
-  if (message.type === "run-model-qualification") {
-    void (async () => {
-      try {
-        await ensureReady();
-        if (typeof message.request !== "string") {
-          throw new Error("Malformed RSpice model-qualification request transport.");
-        }
-        const response = runModelQualificationRequest(message.request);
-        postMessage({ type: "model-qualification-result", id: message.id, response });
-      } catch (error) {
-        postMessage({
-          type: "model-qualification-error",
           id: message.id ?? 0,
           error: asErrorMessage(error),
         });
