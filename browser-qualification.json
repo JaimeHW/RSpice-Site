@@ -3,9 +3,9 @@
   "build": {
     "source_sha": "233a40ff5a02797db2152816ccacea70d5292401",
     "client_source_sha": "233a40ff5a02797db2152816ccacea70d5292401",
-    "site_source_sha": "06d5bdc70671127cffa3d7a4868304f0688c8753",
+    "site_source_sha": "4006e28272dc12ba11298178880586c6909f605d",
     "ide_executable_asset_sha256": "551710876de8f5a1d8a23dbfd5af8841d57d6f752d657f163a18d0e2489d3068",
-    "built_utc": "2026-12-03T00:00:38Z",
+    "built_utc": "2026-12-03T00:07:47Z",
     "wasm_bindgen": "0.2.126",
     "dependency_lock_sha256": "18fa8179d987aec7950be7335ebab6b7dc990624ece5ad191e7822988408fc07",
     "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)\nbinary: rustc\ncommit-hash: 4a4ef493e3a1488c6e321570238084b38948f6db\ncommit-date: 2026-03-02\nhost: x86_64-pc-windows-msvc\nrelease: 1.94.0\nLLVM version: 21.1.8",
@@ -58,13 +58,13 @@
       "jit_capability": {
         "abiVersion": 20,
         "available": true,
-        "compileMs": 1.199999988079071,
-        "instantiateMs": 0.10000000894069672,
+        "compileMs": 1,
+        "instantiateMs": 0.09999999403953552,
         "kernel": {
           "contributions": 3,
-          "elapsedMs": 54.300000000000004,
+          "elapsedMs": 82.9,
           "jacobianEntries": 14,
-          "nanosecondsPerStamp": 2715.0000000000005,
+          "nanosecondsPerStamp": 4145,
           "stamps": 20000
         },
         "moduleBytes": 134,
@@ -72,7 +72,7 @@
         "solverResult": 15
       },
       "loading": false,
-      "simulation_worker": "http://127.0.0.1:52514/ide/assets/551710876de8f5a1d8a23dbfd5af8841d57d6f752d657f163a18d0e2489d3068/simulation-worker.js",
+      "simulation_worker": "http://127.0.0.1:62658/ide/assets/551710876de8f5a1d8a23dbfd5af8841d57d6f752d657f163a18d0e2489d3068/simulation-worker.js",
       "width": 1280,
       "worker_ready": true
     },
@@ -85,13 +85,13 @@
       "jit_capability": {
         "abiVersion": 20,
         "available": true,
-        "compileMs": 0.7999999970197678,
-        "instantiateMs": 0,
+        "compileMs": 4.299999997019768,
+        "instantiateMs": 0.20000000298023224,
         "kernel": {
           "contributions": 3,
-          "elapsedMs": 54.1,
+          "elapsedMs": 66.5,
           "jacobianEntries": 14,
-          "nanosecondsPerStamp": 2705,
+          "nanosecondsPerStamp": 3325,
           "stamps": 20000
         },
         "moduleBytes": 134,
@@ -99,7 +99,7 @@
         "solverResult": 15
       },
       "loading": false,
-      "simulation_worker": "http://127.0.0.1:52514/ide/assets/551710876de8f5a1d8a23dbfd5af8841d57d6f752d657f163a18d0e2489d3068/simulation-worker.js",
+      "simulation_worker": "http://127.0.0.1:62658/ide/assets/551710876de8f5a1d8a23dbfd5af8841d57d6f752d657f163a18d0e2489d3068/simulation-worker.js",
       "width": 820,
       "worker_ready": true
     },
@@ -112,13 +112,13 @@
       "jit_capability": {
         "abiVersion": 20,
         "available": true,
-        "compileMs": 0.9000000059604645,
-        "instantiateMs": 0.09999999403953552,
+        "compileMs": 1.0999999940395355,
+        "instantiateMs": 0,
         "kernel": {
           "contributions": 3,
-          "elapsedMs": 66.4,
+          "elapsedMs": 64.8,
           "jacobianEntries": 14,
-          "nanosecondsPerStamp": 3320.0000000000005,
+          "nanosecondsPerStamp": 3240,
           "stamps": 20000
         },
         "moduleBytes": 134,
@@ -126,7 +126,7 @@
         "solverResult": 15
       },
       "loading": false,
-      "simulation_worker": "http://127.0.0.1:52514/ide/assets/551710876de8f5a1d8a23dbfd5af8841d57d6f752d657f163a18d0e2489d3068/simulation-worker.js",
+      "simulation_worker": "http://127.0.0.1:62658/ide/assets/551710876de8f5a1d8a23dbfd5af8841d57d6f752d657f163a18d0e2489d3068/simulation-worker.js",
       "width": 390,
       "worker_ready": true
     }
@@ -144,13 +144,13 @@
     "browserVersion": "158.0.8127.107",
     "chrome": {
       "chromedriverVersion": "158.0.8127.36 (14d6f648e8cd7ad750a4044200ce94d3321be260-refs/branch-heads/8127@{#1691})",
-      "userDataDir": "C:\\Users\\James\\AppData\\Local\\Temp\\rspice-workbench-0f3y720j"
+      "userDataDir": "C:\\Users\\James\\AppData\\Local\\Temp\\rspice-workbench-5anexye7"
     },
     "fedcm:accounts": true,
     "goog:chromeOptions": {
-      "debuggerAddress": "localhost:52518"
+      "debuggerAddress": "localhost:62662"
     },
-    "goog:processID": 28408,
+    "goog:processID": 28144,
     "networkConnectionEnabled": false,
     "pageLoadStrategy": "normal",
     "platformName": "windows",
@@ -180,6 +180,6 @@
   "status": "passed",
   "jit_qualification": {
     "status": "passed",
-    "output": "browser WASM JIT qualification passed: ABI 20, 56 independent ABI checks, solver result 15, 3 contributions, 14 Jacobian entries, 2550.0 ns/stamp"
+    "output": "browser WASM JIT qualification passed: ABI 20, 56 independent ABI checks, solver result 15, 3 contributions, 14 Jacobian entries, 2840.0 ns/stamp"
   }
 }

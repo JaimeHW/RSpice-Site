@@ -3,7 +3,7 @@
   "sources": {
     "site": {
       "repository": "JaimeHW/RSpice-Site",
-      "sha": "06d5bdc70671127cffa3d7a4868304f0688c8753"
+      "sha": "4006e28272dc12ba11298178880586c6909f605d"
     },
     "rspice": {
       "repository": "JaimeHW/RSpice",
@@ -11,14 +11,14 @@
     }
   },
   "build": {
-    "built_utc": "2026-12-03T00:00:38Z",
+    "built_utc": "2026-12-03T00:07:47Z",
     "publisher": "local-static-branch",
     "rust": "rustc 1.94.0 (4a4ef493e 2026-03-02)"
   },
   "artifact": {
     "file_count": 21,
-    "byte_count": 50298108,
-    "tree_sha256": "f895ec27652a62a0d576ed6db9629b7006cd8aa6fd3004cb59936c7dd31d6b41",
+    "byte_count": 50298820,
+    "tree_sha256": "13aa14af59260b87a158170e9ff3163d781598df9342d4925920d77c628c82c2",
     "files": [
       {
         "path": ".nojekyll",
@@ -27,8 +27,8 @@
       },
       {
         "path": "404.html",
-        "size": 4528,
-        "sha256": "895f4104a6b1985a306d084c2834ccadc38b5f08b2f025b17048df05bcefa386"
+        "size": 4660,
+        "sha256": "5a9c1fdc6c9d324616ca5dc3b6d37707ffc3620bf2d6e3594223fd1dd0a9d0af"
       },
       {
         "path": "_headers",
@@ -37,18 +37,18 @@
       },
       {
         "path": "assets/og.png",
-        "size": 16316,
-        "sha256": "d5c61582fe742c74f96f29472b0929f86d3d7ef8ddfefaea91471f02634825a6"
+        "size": 16761,
+        "sha256": "fbf546878b8e0e2fb8da03aa3f738c78f0565bfe3755bc3ef39baae241a02d86"
       },
       {
         "path": "browser-qualification.json",
-        "size": 7647,
-        "sha256": "829f12ce05ce53a09317f504fbe3338bcf55dea1e7d9f5eb919320d6de17012e"
+        "size": 7588,
+        "sha256": "eaee8cf9788a3f7599e5c9be370e0c070de455c0b1d56999a8582c85cfc6fdc7"
       },
       {
         "path": "build.json",
         "size": 1063,
-        "sha256": "28d1c445b02f4ca0bb154174f54911fb6212a44a72bec281a7ab446070df3218"
+        "sha256": "5008f721311cca304ad23649443e1be79d293214af5207d8ab7242781870ef57"
       },
       {
         "path": "CNAME",
@@ -107,8 +107,8 @@
       },
       {
         "path": "index.html",
-        "size": 4807,
-        "sha256": "26c3ce6deadbc8150b63d023a9a71ddbe5372c4671c94887562d83c6292c9f67"
+        "size": 5001,
+        "sha256": "fa332f3dcb6031780bb5e6f879e403b36fb61a4f2be4c8aaf37f1adc0331f31e"
       },
       {
         "path": "releases/latest.json",
