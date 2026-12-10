@@ -240,6 +240,26 @@ export function runRspiceUiHardcopyRequest(value) {
  * @param {any} value
  * @returns {any}
  */
+export function runRspiceUiModelCurvesRequest(value) {
+    try {
+        const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+        wasm.runRspiceUiModelCurvesRequest(retptr, addHeapObject(value));
+        var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+        var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+        var r2 = getDataViewMemory0().getInt32(retptr + 4 * 2, true);
+        if (r2) {
+            throw takeObject(r1);
+        }
+        return takeObject(r0);
+    } finally {
+        wasm.__wbindgen_add_to_stack_pointer(16);
+    }
+}
+
+/**
+ * @param {any} value
+ * @returns {any}
+ */
 export function runRspiceUiModelImportRequest(value) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
@@ -646,7 +666,7 @@ function __wbg_get_imports() {
                     const a = state0.a;
                     state0.a = 0;
                     try {
-                        return __wasm_bindgen_func_elem_2734(a, state0.b, arg0, arg1);
+                        return __wasm_bindgen_func_elem_2724(a, state0.b, arg0, arg1);
                     } finally {
                         state0.a = a;
                     }
@@ -680,7 +700,7 @@ function __wbg_get_imports() {
                     const a = state0.a;
                     state0.a = 0;
                     try {
-                        return __wasm_bindgen_func_elem_2734(a, state0.b, arg0, arg1);
+                        return __wasm_bindgen_func_elem_2724(a, state0.b, arg0, arg1);
                     } finally {
                         state0.a = a;
                     }
@@ -809,13 +829,13 @@ function __wbg_get_imports() {
             return ret;
         }, arguments); },
         __wbindgen_cast_0000000000000001: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 300, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
-            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_2722);
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 295, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_2721);
             return addHeapObject(ret);
         },
         __wbindgen_cast_0000000000000002: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 7273, ret: Externref, inner_ret: Some(Externref) }, mutable: true }) -> Externref`.
-            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_142393);
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 7302, ret: Externref, inner_ret: Some(Externref) }, mutable: true }) -> Externref`.
+            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_141132);
             return addHeapObject(ret);
         },
         __wbindgen_cast_0000000000000003: function(arg0) {
@@ -857,15 +877,15 @@ function __wbg_get_imports() {
     };
 }
 
-function __wasm_bindgen_func_elem_142393(arg0, arg1, arg2) {
-    const ret = wasm.__wasm_bindgen_func_elem_142393(arg0, arg1, addHeapObject(arg2));
+function __wasm_bindgen_func_elem_141132(arg0, arg1, arg2) {
+    const ret = wasm.__wasm_bindgen_func_elem_141132(arg0, arg1, addHeapObject(arg2));
     return takeObject(ret);
 }
 
-function __wasm_bindgen_func_elem_2722(arg0, arg1, arg2) {
+function __wasm_bindgen_func_elem_2721(arg0, arg1, arg2) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-        wasm.__wasm_bindgen_func_elem_2722(retptr, arg0, arg1, addHeapObject(arg2));
+        wasm.__wasm_bindgen_func_elem_2721(retptr, arg0, arg1, addHeapObject(arg2));
         var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
         var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
         if (r1) {
@@ -876,8 +896,8 @@ function __wasm_bindgen_func_elem_2722(arg0, arg1, arg2) {
     }
 }
 
-function __wasm_bindgen_func_elem_2734(arg0, arg1, arg2, arg3) {
-    wasm.__wasm_bindgen_func_elem_2734(arg0, arg1, addHeapObject(arg2), addHeapObject(arg3));
+function __wasm_bindgen_func_elem_2724(arg0, arg1, arg2, arg3) {
+    wasm.__wasm_bindgen_func_elem_2724(arg0, arg1, addHeapObject(arg2), addHeapObject(arg3));
 }
 
 function addHeapObject(obj) {
