@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
   "build": {
-    "source_sha": "d68dd93a61f98428e04e70ad6dc5d7984ea678cb",
-    "client_source_sha": "d68dd93a61f98428e04e70ad6dc5d7984ea678cb",
+    "source_sha": "50e55e900d9be02673b725e8eab943e364b8da28",
+    "client_source_sha": "50e55e900d9be02673b725e8eab943e364b8da28",
     "site_source_sha": "4006e28272dc12ba11298178880586c6909f605d",
-    "ide_executable_asset_sha256": "2a7886ff3d835440f5bc72148134afe891d94609f8178909cf858a98dc6b1470",
-    "built_utc": "2026-12-10T00:59:16Z",
+    "ide_executable_asset_sha256": "2f388d156a908c72ced96ee5101f5678674917c9136c413fc5d0842fb2f5c52d",
+    "built_utc": "2026-12-14T00:49:17Z",
     "wasm_bindgen": "0.2.126",
-    "dependency_lock_sha256": "5cd31aba7f2b142ddbdcbcdf851f3bb7db41c5fd0d0b96c134d7b26275687366",
+    "dependency_lock_sha256": "27a82ff1017e137791618c55366fd1f950ae07bde72d0af3057ced33e5b72270",
     "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)\nbinary: rustc\ncommit-hash: 4a4ef493e3a1488c6e321570238084b38948f6db\ncommit-date: 2026-03-02\nhost: x86_64-pc-windows-msvc\nrelease: 1.94.0\nLLVM version: 21.1.8",
     "cargo": "cargo 1.94.0 (85eff7c80 2026-01-15)",
     "browser_images": [
@@ -37,16 +37,16 @@
   },
   "inputs": {
     "_headers": "460cc698706c22d2cab945a39c35f2ff3227c7cffc0a1bfd6f4fb15a26d656fc",
-    "ide/assets/2a7886ff3d835440f5bc72148134afe891d94609f8178909cf858a98dc6b1470/import-worker.js": "e58195ea02a69377ac918283ec1d0e2aa11fab0e8f6df2115f72d9fe3915b3ab",
-    "ide/assets/2a7886ff3d835440f5bc72148134afe891d94609f8178909cf858a98dc6b1470/rspice-ui-import-worker.js": "bf24132c63abdde69b7cb79f6a27b0fa36c520f7f093b08dc8dec1282f0bba1e",
-    "ide/assets/2a7886ff3d835440f5bc72148134afe891d94609f8178909cf858a98dc6b1470/rspice-ui-import-worker_bg.wasm.gz": "3fe8a1f31c78a1f7596d3384e9bbf59695e606315e1481babaf8faeb769e446a",
-    "ide/assets/2a7886ff3d835440f5bc72148134afe891d94609f8178909cf858a98dc6b1470/rspice-ui-worker.js": "10392ec852967e13e873302e33ebd81b74db34aa4918f4044fb08cdcd9bfd8d9",
-    "ide/assets/2a7886ff3d835440f5bc72148134afe891d94609f8178909cf858a98dc6b1470/rspice-ui-worker_bg.wasm.gz": "424d57dac4cbde2ead79e765b144d1cd7a1283746e468441dd4befe70ae1725f",
-    "ide/assets/2a7886ff3d835440f5bc72148134afe891d94609f8178909cf858a98dc6b1470/rspice-ui.js": "cb495f47a6be501550271f0eab83763e70d3ebe92a37eff611f68cc314c676c1",
-    "ide/assets/2a7886ff3d835440f5bc72148134afe891d94609f8178909cf858a98dc6b1470/rspice-ui_bg.wasm.gz": "69e9abc04c7d1b0cf7ce4d982b3ba7a5c86e1d559e0812268475b3165c993fa7",
-    "ide/assets/2a7886ff3d835440f5bc72148134afe891d94609f8178909cf858a98dc6b1470/simulation-worker.js": "fcc9979d32fa8eb3bca83bb3014dc2f771c67792b160d22c13ac2b64daa0675c",
-    "ide/assets/2a7886ff3d835440f5bc72148134afe891d94609f8178909cf858a98dc6b1470/wasm-loader.js": "8ca27f6e94099eb0c4adf6eb7a10458f2f0ce3761bbe3ffd81c599d6b0c00b06",
-    "ide/index.html": "c4f9d2cd6d6d2430ce66d332b7ba9283f0d463b99ab95e018f546e185c022822"
+    "ide/assets/2f388d156a908c72ced96ee5101f5678674917c9136c413fc5d0842fb2f5c52d/import-worker.js": "e58195ea02a69377ac918283ec1d0e2aa11fab0e8f6df2115f72d9fe3915b3ab",
+    "ide/assets/2f388d156a908c72ced96ee5101f5678674917c9136c413fc5d0842fb2f5c52d/rspice-ui-import-worker.js": "bf24132c63abdde69b7cb79f6a27b0fa36c520f7f093b08dc8dec1282f0bba1e",
+    "ide/assets/2f388d156a908c72ced96ee5101f5678674917c9136c413fc5d0842fb2f5c52d/rspice-ui-import-worker_bg.wasm.gz": "0ff50a8270f0c6fd91d8e4dbf857a8d8fb458774c136be6d79e4ec5401f2728f",
+    "ide/assets/2f388d156a908c72ced96ee5101f5678674917c9136c413fc5d0842fb2f5c52d/rspice-ui-worker.js": "9cb41517e3602a17b9814ad89110ce0de349beafaa3269d67d1e5fbe5bbfc363",
+    "ide/assets/2f388d156a908c72ced96ee5101f5678674917c9136c413fc5d0842fb2f5c52d/rspice-ui-worker_bg.wasm.gz": "f474b82901d1f0075eb94756dba87ff62787d40b8f0a584df96fc5302650b049",
+    "ide/assets/2f388d156a908c72ced96ee5101f5678674917c9136c413fc5d0842fb2f5c52d/rspice-ui.js": "4eb3f2df65485a9843469bd0746e2cb4f89fed49e76a0d45b619b758e048d5d5",
+    "ide/assets/2f388d156a908c72ced96ee5101f5678674917c9136c413fc5d0842fb2f5c52d/rspice-ui_bg.wasm.gz": "fcabea3e58d42074ee0a2c087d4895b419ffe5865074f51f8b9f290654b7cebf",
+    "ide/assets/2f388d156a908c72ced96ee5101f5678674917c9136c413fc5d0842fb2f5c52d/simulation-worker.js": "a27b4876233b2f6d27c9723988668d6e1d0ebf5f61f98e24d3dfb313eb685d6c",
+    "ide/assets/2f388d156a908c72ced96ee5101f5678674917c9136c413fc5d0842fb2f5c52d/wasm-loader.js": "8ca27f6e94099eb0c4adf6eb7a10458f2f0ce3761bbe3ffd81c599d6b0c00b06",
+    "ide/index.html": "94d0f1031f2c2e8280ef9e15aa51d69597e552a7f33f918046b1af46ce2ee9a7"
   },
   "viewports": [
     {
@@ -58,13 +58,13 @@
       "jit_capability": {
         "abiVersion": 20,
         "available": true,
-        "compileMs": 1.3999999985098839,
-        "instantiateMs": 0,
+        "compileMs": 0.7999999970197678,
+        "instantiateMs": 0.10000000894069672,
         "kernel": {
           "contributions": 3,
-          "elapsedMs": 48.800000000000004,
+          "elapsedMs": 57.4,
           "jacobianEntries": 14,
-          "nanosecondsPerStamp": 2440.0000000000005,
+          "nanosecondsPerStamp": 2870,
           "stamps": 20000
         },
         "moduleBytes": 134,
@@ -72,7 +72,7 @@
         "solverResult": 15
       },
       "loading": false,
-      "simulation_worker": "http://127.0.0.1:57439/ide/assets/2a7886ff3d835440f5bc72148134afe891d94609f8178909cf858a98dc6b1470/simulation-worker.js",
+      "simulation_worker": "http://127.0.0.1:52438/ide/assets/2f388d156a908c72ced96ee5101f5678674917c9136c413fc5d0842fb2f5c52d/simulation-worker.js",
       "width": 1280,
       "worker_ready": true
     },
@@ -85,13 +85,13 @@
       "jit_capability": {
         "abiVersion": 20,
         "available": true,
-        "compileMs": 0.8999999985098839,
-        "instantiateMs": 0.10000000149011612,
+        "compileMs": 0.9000000059604645,
+        "instantiateMs": 0,
         "kernel": {
           "contributions": 3,
-          "elapsedMs": 48.599999999999994,
+          "elapsedMs": 61.800000000000004,
           "jacobianEntries": 14,
-          "nanosecondsPerStamp": 2429.9999999999995,
+          "nanosecondsPerStamp": 3090.0000000000005,
           "stamps": 20000
         },
         "moduleBytes": 134,
@@ -99,7 +99,7 @@
         "solverResult": 15
       },
       "loading": false,
-      "simulation_worker": "http://127.0.0.1:57439/ide/assets/2a7886ff3d835440f5bc72148134afe891d94609f8178909cf858a98dc6b1470/simulation-worker.js",
+      "simulation_worker": "http://127.0.0.1:52438/ide/assets/2f388d156a908c72ced96ee5101f5678674917c9136c413fc5d0842fb2f5c52d/simulation-worker.js",
       "width": 820,
       "worker_ready": true
     },
@@ -112,13 +112,13 @@
       "jit_capability": {
         "abiVersion": 20,
         "available": true,
-        "compileMs": 0.30000000447034836,
-        "instantiateMs": 0.10000000149011612,
+        "compileMs": 1.2000000029802322,
+        "instantiateMs": 0,
         "kernel": {
           "contributions": 3,
-          "elapsedMs": 50.4,
+          "elapsedMs": 59.8,
           "jacobianEntries": 14,
-          "nanosecondsPerStamp": 2520,
+          "nanosecondsPerStamp": 2990,
           "stamps": 20000
         },
         "moduleBytes": 134,
@@ -126,12 +126,12 @@
         "solverResult": 15
       },
       "loading": false,
-      "simulation_worker": "http://127.0.0.1:57439/ide/assets/2a7886ff3d835440f5bc72148134afe891d94609f8178909cf858a98dc6b1470/simulation-worker.js",
+      "simulation_worker": "http://127.0.0.1:52438/ide/assets/2f388d156a908c72ced96ee5101f5678674917c9136c413fc5d0842fb2f5c52d/simulation-worker.js",
       "width": 390,
       "worker_ready": true
     }
   ],
-  "qualification_source_sha": "d68dd93a61f98428e04e70ad6dc5d7984ea678cb",
+  "qualification_source_sha": "50e55e900d9be02673b725e8eab943e364b8da28",
   "scope": "UI startup at emulated viewports",
   "software_webgpu": false,
   "harness": {
@@ -141,16 +141,16 @@
   "browser": {
     "acceptInsecureCerts": false,
     "browserName": "chrome",
-    "browserVersion": "158.0.8127.108",
+    "browserVersion": "159.0.8154.58",
     "chrome": {
-      "chromedriverVersion": "158.0.8127.36 (14d6f648e8cd7ad750a4044200ce94d3321be260-refs/branch-heads/8127@{#1691})",
-      "userDataDir": "C:\\Users\\James\\AppData\\Local\\Temp\\rspice-workbench-fma4q1cu"
+      "chromedriverVersion": "159.0.8154.59 (feb46ee808abee961e9321277b70b55697d3f8ad-refs/branch-heads/8154@{#2443})",
+      "userDataDir": "C:\\Users\\James\\AppData\\Local\\Temp\\rspice-workbench-85yeva9p"
     },
     "fedcm:accounts": true,
     "goog:chromeOptions": {
-      "debuggerAddress": "localhost:57443"
+      "debuggerAddress": "localhost:52442"
     },
-    "goog:processID": 6408,
+    "goog:processID": 20280,
     "networkConnectionEnabled": false,
     "pageLoadStrategy": "normal",
     "platformName": "windows",
@@ -163,7 +163,7 @@
       "script": 30000
     },
     "unhandledPromptBehavior": "dismiss and notify",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
     "webauthn:extension:cmtgKey": true,
     "webauthn:extension:credBlob": true,
     "webauthn:extension:largeBlob": true,
@@ -180,6 +180,6 @@
   "status": "passed",
   "jit_qualification": {
     "status": "passed",
-    "output": "browser WASM JIT qualification passed: ABI 20, 56 independent ABI checks, solver result 15, 3 contributions, 14 Jacobian entries, 2470.0 ns/stamp"
+    "output": "browser WASM JIT qualification passed: ABI 20, 56 independent ABI checks, solver result 15, 3 contributions, 14 Jacobian entries, 2915.0 ns/stamp"
   }
 }
