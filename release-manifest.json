@@ -7,18 +7,18 @@
     },
     "rspice": {
       "repository": "JaimeHW/RSpice",
-      "sha": "50e55e900d9be02673b725e8eab943e364b8da28"
+      "sha": "9df6faa524a4754dcb412e66393bf8997a9d2808"
     }
   },
   "build": {
-    "built_utc": "2026-12-14T00:49:17Z",
+    "built_utc": "2026-12-17T13:32:02Z",
     "publisher": "local-static-branch",
     "rust": "rustc 1.94.0 (4a4ef493e 2026-03-02)"
   },
   "artifact": {
     "file_count": 21,
-    "byte_count": 49069732,
-    "tree_sha256": "a7d86fd178fea6942559a9e4643d290a777a7b19fadf4e461a3fea976281a074",
+    "byte_count": 50235315,
+    "tree_sha256": "6ba93a93105d52a05c0dc0ed2c474f70a06d7ff6f175d456841c6bc691f63078",
     "files": [
       {
         "path": ".nojekyll",
@@ -42,13 +42,13 @@
       },
       {
         "path": "browser-qualification.json",
-        "size": 7615,
-        "sha256": "9f01b84477089819fc73bb1b44fa3b9ed91a3946273f71b81806417acf817aaa"
+        "size": 7548,
+        "sha256": "265299a49f65a94611b4d1a086ca2460d2e81afca9b92f9ee47642ac3bcdb907"
       },
       {
         "path": "build.json",
         "size": 1063,
-        "sha256": "8d036aff4ebe5216be1dea78f1dc7eba3568f1a619c636ad6e2724278528e4e7"
+        "sha256": "ccb7370907572a1aaa753506346b64e321241dee03dad03d78df76194356d5f1"
       },
       {
         "path": "CNAME",
@@ -56,54 +56,54 @@
         "sha256": "84a98a93090228255c3295bcb7455970e7f825ffaeebf31dd63ff81d028f435e"
       },
       {
-        "path": "ide/assets/2f388d156a908c72ced96ee5101f5678674917c9136c413fc5d0842fb2f5c52d/import-worker.js",
+        "path": "ide/assets/987a77ed7d6805b46420814f0a51de0997279f3a41c2a491a9c93c1cc4092025/import-worker.js",
         "size": 3412,
         "sha256": "e58195ea02a69377ac918283ec1d0e2aa11fab0e8f6df2115f72d9fe3915b3ab"
       },
       {
-        "path": "ide/assets/2f388d156a908c72ced96ee5101f5678674917c9136c413fc5d0842fb2f5c52d/rspice-ui-import-worker.js",
+        "path": "ide/assets/987a77ed7d6805b46420814f0a51de0997279f3a41c2a491a9c93c1cc4092025/rspice-ui-import-worker.js",
         "size": 18996,
         "sha256": "bf24132c63abdde69b7cb79f6a27b0fa36c520f7f093b08dc8dec1282f0bba1e"
       },
       {
-        "path": "ide/assets/2f388d156a908c72ced96ee5101f5678674917c9136c413fc5d0842fb2f5c52d/rspice-ui-import-worker_bg.wasm.gz",
-        "size": 164005,
-        "sha256": "0ff50a8270f0c6fd91d8e4dbf857a8d8fb458774c136be6d79e4ec5401f2728f"
+        "path": "ide/assets/987a77ed7d6805b46420814f0a51de0997279f3a41c2a491a9c93c1cc4092025/rspice-ui-import-worker_bg.wasm.gz",
+        "size": 164260,
+        "sha256": "1fb2fadc8be47c9332c989f02cec07c1ef651a9c92bfc4e5e32821640ef0338b"
       },
       {
-        "path": "ide/assets/2f388d156a908c72ced96ee5101f5678674917c9136c413fc5d0842fb2f5c52d/rspice-ui-worker.js",
+        "path": "ide/assets/987a77ed7d6805b46420814f0a51de0997279f3a41c2a491a9c93c1cc4092025/rspice-ui-worker.js",
         "size": 46580,
-        "sha256": "9cb41517e3602a17b9814ad89110ce0de349beafaa3269d67d1e5fbe5bbfc363"
+        "sha256": "ca0de75f3db720fdb9e2909ac4280b1066989c058988e3959c98aa56993b42a0"
       },
       {
-        "path": "ide/assets/2f388d156a908c72ced96ee5101f5678674917c9136c413fc5d0842fb2f5c52d/rspice-ui-worker_bg.wasm.gz",
-        "size": 23984467,
-        "sha256": "f474b82901d1f0075eb94756dba87ff62787d40b8f0a584df96fc5302650b049"
+        "path": "ide/assets/987a77ed7d6805b46420814f0a51de0997279f3a41c2a491a9c93c1cc4092025/rspice-ui-worker_bg.wasm.gz",
+        "size": 24608302,
+        "sha256": "42555e7ffdb10c41be78d5b53e3605fc19d3714d6b93fe89274ea21de2327498"
       },
       {
-        "path": "ide/assets/2f388d156a908c72ced96ee5101f5678674917c9136c413fc5d0842fb2f5c52d/rspice-ui.js",
+        "path": "ide/assets/987a77ed7d6805b46420814f0a51de0997279f3a41c2a491a9c93c1cc4092025/rspice-ui.js",
         "size": 138486,
-        "sha256": "4eb3f2df65485a9843469bd0746e2cb4f89fed49e76a0d45b619b758e048d5d5"
+        "sha256": "8b3ec2fe6ac06732dbe9d71fb4f00c636a5abcceb087d35fc9ad719ea449e56c"
       },
       {
-        "path": "ide/assets/2f388d156a908c72ced96ee5101f5678674917c9136c413fc5d0842fb2f5c52d/rspice-ui_bg.wasm.gz",
-        "size": 24633293,
-        "sha256": "fcabea3e58d42074ee0a2c087d4895b419ffe5865074f51f8b9f290654b7cebf"
+        "path": "ide/assets/987a77ed7d6805b46420814f0a51de0997279f3a41c2a491a9c93c1cc4092025/rspice-ui_bg.wasm.gz",
+        "size": 25171166,
+        "sha256": "283612fab526967008aaaa4bcdd01e21545d2e261ffe379f6b08b881d1dcf310"
       },
       {
-        "path": "ide/assets/2f388d156a908c72ced96ee5101f5678674917c9136c413fc5d0842fb2f5c52d/simulation-worker.js",
+        "path": "ide/assets/987a77ed7d6805b46420814f0a51de0997279f3a41c2a491a9c93c1cc4092025/simulation-worker.js",
         "size": 25760,
         "sha256": "a27b4876233b2f6d27c9723988668d6e1d0ebf5f61f98e24d3dfb313eb685d6c"
       },
       {
-        "path": "ide/assets/2f388d156a908c72ced96ee5101f5678674917c9136c413fc5d0842fb2f5c52d/wasm-loader.js",
-        "size": 586,
-        "sha256": "8ca27f6e94099eb0c4adf6eb7a10458f2f0ce3761bbe3ffd81c599d6b0c00b06"
+        "path": "ide/assets/987a77ed7d6805b46420814f0a51de0997279f3a41c2a491a9c93c1cc4092025/wasm-loader.js",
+        "size": 1599,
+        "sha256": "84f063ba5333d589e5105e4e6920d5148231cc415c8f38623c132bf5225a4beb"
       },
       {
         "path": "ide/index.html",
-        "size": 17750,
-        "sha256": "94d0f1031f2c2e8280ef9e15aa51d69597e552a7f33f918046b1af46ce2ee9a7"
+        "size": 20424,
+        "sha256": "c37da8f458dd18f9d0123c15cc8ab7d8e8b916c70098b0cf254f953ac8210e5b"
       },
       {
         "path": "index.html",
